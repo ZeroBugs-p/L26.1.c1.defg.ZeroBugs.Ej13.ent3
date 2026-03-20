@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajadores Empresa - Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Creamos una Clase con un Contenedor de margin top 5 -->
+        <div id="app-bootstrap" class="container mt-5">
+
+        <!-- Titulo de Donde se Procesan los Datos -->
+            <h2 style="text-align: center; font-family: Arial, sans-serif; font-weight: bolder;">TRABAJADORES EMPRESA (Bootstrap)</h2>
+
+        <!-- Separador de Textos -->
+            <hr>
+
+        <!-- Salida Esperada  -->
+            <div class="alert alert-info">
+                <strong>Trabajador Con El Mayor Salario:</strong> <span id="body_lblMayorNombre">0</span>
+            </div>
+                
+            <div class="alert alert-info">
+                <strong>Trabajador Con El Menor Salario:</strong> <span id="body_lblMenorNombre">0</span>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Porcentaje que Representa el Mayor Salario Respeto a al Total de Nomina:</strong> 
+                    <span id="body_lblMPorcent">0</span>%
+            </div>
+            <div class="alert alert-info">
+                <strong>Promedio de Peso de todos los trabajadores de la Empresa</strong>
+                <span id="body_lblPPromedio">0</span>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>La Mayor Cantidad de Trabajadores de la Empresa Son:</strong> <span id="body_lblSexo">0</span>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Monto Total de Nomina Pagada:</strong> <span id="body_lblMontoNomina" class="fw-bold">0</span>$
+            </div>
+
+        <!-- Separador de Textos -->
+            <hr>
+
+        <!-- Creamos un Boton que Procesa a cada Trabajador -->
+            <button style="display: block; margin: 0 auto;" type="button" class="btn btn-primary" id="body_btNewWorker">
+                    <strong>Nuevo Trabajador</strong></button>
+    
+        <!-- Muchos Div: Interfaz que Solicita Todos los Atributos Del Trabajador -->
+            <div class="modal fade" id="worker" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+        
+        <!-- Titulos de las Cajitas que se van a Procesar --> 
+                        <div class="modal-header">
+                            <h5 class="modal-title">Procesar Trabajador</h5>
+                        </div>
+
+        <!-- Input del Nombre del Trabajador -->
+                        <div class="modal-body">
+                            <label class="form-label">Nombre Del Trabajador:</label>
+                            <input type="text" class="form-control" id="worker_inNombre" placeholder="Pepito">
+                        </div>
+        
+        <!-- Input del Sexo del Trabajador -->
+                        <div class="modal-body">
+                            <label class="form-label">Sexo del Trabajador:</label>
+                            <select class="form-control" id="worker_inSexo">
+                                <option value="" selected disabled> Seleccione el Sexo </option>
+                                <option value="Hombre">Hombre</option>
+                                <option value="Mujer">Mujer</option>
+                            </select>
+                        </div>
+                        <div class="modal-body">
+                            <label class="form-label">Peso del trabajador</label>
+                            <input type="text" class="form-control" id="worker_inPeso" placeholder="78">
+                        </div>
+        
+        <!-- Input de Horas Regulares -->
+                        <div class="modal-body">
+                            <label class="form-label">Horas Regulares:</label>
+                            <input type="number" class="form-control" id="worker_inHorasR" placeholder="Ej: 24">
+                        </div>
+
+        <!-- Input de Horas Extras -->
+                        <div class="modal-body">
+                            <label class="form-label">Horas Extras:</label>
+                            <input type="number" class="form-control" id="worker_inHorasE" placeholder=" Ej: 12">
+                        </div>
+        
+        <!-- Botones de Aceptar y Cancelar -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" id="worker_btCancelar">Cancelar</button>
+                            <button type="button" class="btn btn-success" id="worker_btAceptar">Aceptar</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        <!-- Copy y Pega del Link -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- LLamamos a las Clases -->
+
+            <script type="module">
+
+                // Clases Controlerss
+                    import Cl_cEmpresa from "./dist/controllers/Cl_cEmpresa.js";
+                    import Cl_cTrabajador from "./dist/controllers/Cl_cTrabajador.js";
+
+                // Importamos las Clases Vistas de Bootstrap
+                    import Cl_vEmpresaBootstrap from "./dist/views/Cl_vEmpresaBootstrap.js";
+                    import Cl_vTrabajadorBootstrap from "./dist/views/Cl_vTrabajadorBootstrap.js";
+
+                // Instanciamos las Vistas 
+                    const vistaEmpresa = new Cl_vEmpresaBootstrap();
+                    const vistaTrabajador = new Cl_vTrabajadorBootstrap();
+
+                // Inyectamos(._.) las Vistas en los Mismos Controladores
+                    const controladorTrabajador = new Cl_cTrabajador(vistaTrabajador);
+                        new Cl_cEmpresa(vistaEmpresa, controladorTrabajador);
+
+            </script>
+</body>
+</html>
